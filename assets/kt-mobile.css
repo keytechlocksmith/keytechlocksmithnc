@@ -1,0 +1,51 @@
+/* KeyTech phone fixes, loaded on every page after the theme CSS. */
+
+/* nothing may push the page sideways */
+html, body { max-width: 100%; overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+body { overflow-wrap: break-word; }
+img, iframe, video { max-width: 100%; }
+
+/* menu button: its three lines were white on the white header */
+.elementskit-menu-hamburger .elementskit-menu-hamburger-icon { background-color: #1148AD !important; }
+.elementskit-menu-hamburger { border-color: rgba(17, 72, 173, .35) !important; }
+
+@media (max-width: 767px) {
+  /* hero trust badges: "CERTIFIED TECHNICIANS" ran into "WARRANTY PROTECTED" */
+  body .e-grid .elementor-widget-image-box .elementor-image-box-title {
+    font-size: 10px !important; letter-spacing: 0 !important; line-height: 1.25 !important;
+    overflow-wrap: anywhere; hyphens: auto;
+  }
+
+  /* social icons: keep them together and centered instead of stretched past the edge */
+  body .elementor-social-icons-wrapper.elementor-grid {
+    display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 14px !important;
+    max-width: 100%; margin: 0 auto !important;
+  }
+  body .elementor-social-icons-wrapper.elementor-grid > .elementor-grid-item { width: auto !important; margin: 0 !important; }
+
+  /* the Google map was 650px tall on a phone */
+  body .elementor-shortcode iframe[src*="google.com/maps"],
+  body .elementor-widget-google_maps iframe { height: 340px !important; width: 100% !important; }
+
+  /* review slider: stay inside the screen */
+  .ti-widget, .ti-widget .ti-reviews-container { max-width: 100%; overflow: hidden; }
+
+  /* long e-mail address and long words in headings wrap instead of overflowing */
+  a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+  /* progress bar percentages were too small to read */
+  .elementor-progress-percentage { font-size: 11px !important; }
+}
+
+/* buttons and phone numbers never split mid-number on small phones */
+a[href^="tel:"], .elementor-button-text { white-space: nowrap; }
+@media (max-width: 400px) {
+  body .elementor-button { padding-left: 12px !important; padding-right: 12px !important; }
+  body .elementor-button .elementor-button-text { font-size: 14px; }
+}
+
+/* reCAPTCHA box is 304px wide: shrink it on very small phones */
+@media (max-width: 359px) {
+  .g-recaptcha { transform: scale(.86); transform-origin: 0 0; }
+}
