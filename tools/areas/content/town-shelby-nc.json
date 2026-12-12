@@ -1,0 +1,111 @@
+{
+  "path": "/service-areas/locksmith-shelby-nc/",
+  "kind": "town",
+  "template": "service-areas/locksmith-concord-nc/index.html",
+  "h1": "Locksmith Shelby NC",
+  "seo_title": "Locksmith Shelby NC | Rekeying, Car Keys & Lock Repair",
+  "meta_description": "Locksmith Shelby NC from KeyTech: rekeying, lock repair, car keys, smart locks and safes. We're local and always nearby in Shelby. Call for a free quote.",
+  "blocks": [
+    {
+      "id": 1,
+      "text": "Locksmith Shelby NC"
+    },
+    {
+      "id": 2,
+      "text": "A stiff deadbolt, a lost set of keys, a worn office cylinder, or a car key that no longer starts the engine can throw off your whole day. As your Locksmith Shelby NC team, KeyTech Locksmith works on rekeying, lock changes and upgrades, lock repair, car keys and programming, key duplication, commercial master key systems, smart locks, and safes. We serve all of Shelby and are always nearby, so you get a local technician who looks at the real condition of your lock, door, and keys."
+    },
+    {
+      "id": 3,
+      "text": "Why Choose a Shelby Locksmith Like KeyTech?"
+    },
+    {
+      "id": 4,
+      "text": "Locksmith Shelby NC Service for Homes, Businesses and Vehicles"
+    },
+    {
+      "id": 5,
+      "text": "No two calls in Shelby look quite the same. You might own an older home near Uptown with a deadbolt that only throws when you lean on the door. A landlord may want past tenants' keys to stop working without buying all new hardware. A shop owner along US 74 may have a lever handle that feels loose every morning. A driver may have a cracked key blade or a transponder key the car no longer recognizes."
+    },
+    {
+      "id": 6,
+      "text": "Before recommending anything, we check the whole setup. On doors, that means the key, cylinder, latch, strike plate, hinges, frame, and any signs of earlier repairs. On vehicles, we look at the key type, chip, remote buttons, and what your specific make and model requires. This helps us tell a worn lock from a sagging door, or a dead key fob battery from a chip that needs programming."
+    },
+    {
+      "id": 7,
+      "text": "Your service might be a repair, a rekey, a lock change, a new key, or programming. We walk you through why we suggest a particular option and then test the finished work the way you'll actually use it. When we're done, your door or vehicle should work smoothly, you'll know how your new keys or codes work, and you'll hear about anything else worth watching down the road."
+    },
+    {
+      "id": 8,
+      "text": "Common Lock and Key Problems Around Shelby and How We Fix Them"
+    },
+    {
+      "id": 9,
+      "text": "When a key suddenly refuses to turn, the cylinder isn't always the culprit. The key may be bent or worn down, dirt may be gumming up the pins, the door may be pressing on the bolt, or a part inside may have broken. Trying a spare key and watching whether the door closes evenly can tell you a lot. Just don't force it, since a key snapped inside the lock makes the repair harder."
+    },
+    {
+      "id": 10,
+      "text": "Rekeying sets a working lock to a new key, which makes sense after you move in, turn over a rental, misplace a key, or change who should have access. A lock change swaps out the hardware itself and fits better when a lock is broken, rusted, outdated, or simply not the style you want. Businesses in Shelby often need certain doors keyed separately, shared spaces keyed alike, or a master key for managers. We build the key plan around the people who actually need access, not extra complexity."
+    },
+    {
+      "id": 11,
+      "text": "Car key work depends on what your vehicle uses. Basic keys need precise cutting, while transponder and push-to-start systems need the key registered to the vehicle electronically. The remote buttons are often separate from the chip that lets the engine start. Pinpointing which part stopped working can mean a fresh battery or reprogramming instead of a whole new key."
+    },
+    {
+      "id": 12,
+      "text": "On-Site Locksmith Work Matched to Your Hardware"
+    },
+    {
+      "id": 13,
+      "text": "Shelby has a wide mix of properties, from historic homes and older mill-era houses to newer neighborhoods, rentals, and storefronts around Uptown Shelby and the court square near the Earl Scruggs Center. Since the locks and doors vary so much, good locksmith work starts with what's actually installed, not a one-size-fits-all approach. We also serve nearby Kings Mountain, Cherryville, and Gastonia with the same hands-on attention."
+    },
+    {
+      "id": 14,
+      "text": "KeyTech Locksmith helps Shelby homeowners, property managers, businesses, and drivers sort out lock and key issues with clear explanations and careful work. Whether you're planning a rekey, upgrading to a smart or keypad lock, changing a safe combination, or replacing a car key, we're local and always nearby in Shelby, and we plan each job around your property, your hardware, and how you use it every day."
+    },
+    {
+      "id": 15,
+      "text": "Here are answers to questions Shelby customers often ask about rekeying, lock changes, commercial keys, and car key service."
+    },
+    {
+      "id": 16,
+      "text": "What does a Locksmith Shelby NC service cover?"
+    },
+    {
+      "id": 17,
+      "text": "KeyTech Locksmith handles rekeying, lock changes and upgrades, lock repair, key duplication, commercial master key systems, smart and keypad locks, safe combination changes, and car key replacement and programming. The right fix depends on whether the trouble comes from the key, the cylinder, the latch, the door alignment, or the vehicle's electronics. A quick description of what's going on helps us come prepared with the right parts."
+    },
+    {
+      "id": 18,
+      "text": "Do I need new locks after losing my keys in Shelby?"
+    },
+    {
+      "id": 19,
+      "text": "Often you don't. If your locks are in good shape, rekeying can make the lost keys useless while you keep your current hardware. A full lock change is the better choice when a lock is damaged, worn out, unreliable, or you'd like an upgrade such as a sturdier deadbolt or a keypad lock. We'll look at the hardware with you and help you decide."
+    },
+    {
+      "id": 20,
+      "text": "Can my Shelby business rekey just some of its doors?"
+    },
+    {
+      "id": 21,
+      "text": "Yes, in many cases you can rekey only the doors that need it, depending on your existing cylinders and key system. You might want to update an office, a stockroom, or areas a former employee could access while leaving other doors alone. We'll review which openings need new keys and which should stay keyed alike, and we can set up a master key system if managers need wider access."
+    },
+    {
+      "id": 22,
+      "text": "Why is my key getting hard to turn?"
+    },
+    {
+      "id": 23,
+      "text": "A key that drags or sticks can point to a worn or bent key, a dry or dirty cylinder, a latch that's out of line, or wear inside the lock. Forcing it can make things worse or break the key off in the cylinder. Having a locksmith in Shelby take a look early lets you choose between a repair, a rekey, or a replacement before the lock fails completely."
+    },
+    {
+      "id": 24,
+      "text": "Can you replace or program a car key near Shelby if I don't have the original?"
+    },
+    {
+      "id": 25,
+      "text": "In many cases, yes. We can cut and program replacement keys and key fobs for a wide range of vehicles, including transponder and push-to-start models. When you call, share your vehicle's make, model, and year, and have your ID and proof of ownership ready. Since we're always nearby in Shelby, we can do the work right where your vehicle is parked."
+    }
+  ],
+  "generated": "2026-12-12T22:05:37.470Z"
+}

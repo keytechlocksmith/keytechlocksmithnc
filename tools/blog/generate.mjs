@@ -452,6 +452,9 @@ function rebuildListings(posts, pool) {
 
   // "Latest Articles" card grids on home, service and area pages: newest 3
   const latest = newestFirst(posts).slice(0, 3).map((p) => cardArticle(p, pool)).join("\n");
+  // pages marked kt-no-lockouts (towns over 20 miles from Charlotte) never show lockout articles
+  const isLockout = (p) => /lock\s?-?out|locked out|keys locked|locked keys/i.test(p.title + " " + p.keyword);
+  const latestNoLockout = newestFirst(posts).filter((p) => !isLockout(p)).slice(0, 3).map((p) => cardArticle(p, pool)).join("\n");
   let changed = 0;
   for (const f of allHtmlFiles()) {
     const h = fs.readFileSync(f, "utf8");
@@ -461,7 +464,9 @@ function rebuildListings(posts, pool) {
     const openEnd = h.indexOf(">", start) + 1;
     const run = h.slice(openEnd).match(/^(?:\s*<article\b[\s\S]*?<\/article>)+/);
     if (!run) continue;
-    const out = h.slice(0, openEnd) + "\n" + latest + h.slice(openEnd + run[0].length);
+    const cards = h.includes("<!--kt-no-lockouts-->") ? latestNoLockout : latest;
+    if (!cards) continue;
+    const out = h.slice(0, openEnd) + "\n" + cards + h.slice(openEnd + run[0].length);
     if (out !== h) { fs.writeFileSync(f, out); changed++; }
   }
 
