@@ -2,8 +2,8 @@
    Set ENDPOINT to a form service URL (Web3Forms, Formspree, ...) to receive submissions by email.
    With no endpoint, the visitor's email app opens with the request filled in. */
 (function () {
-  var ENDPOINT = '';           // e.g. 'https://api.web3forms.com/submit'
-  var EXTRA = {};              // e.g. { access_key: '...' } for Web3Forms
+  var ENDPOINT = 'https://formsubmit.co/ajax/Charlottekeytechlocksmith@gmail.com';
+  var EXTRA = { _template: 'table' };
   var TO = 'Charlottekeytechlocksmith@gmail.com';
   var PHONE = '(415) 827-2539';
 
@@ -52,10 +52,19 @@
     var body = Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\n');
 
     if (ENDPOINT) {
-      var payload = Object.assign({ subject: 'New request from keytechlocksmithnc.com' }, EXTRA, data);
+      var payload = Object.assign({ _subject: 'New quote request from keytechlocksmithnc.com', Page: location.pathname }, EXTRA, data);
+      if (data.Email) payload._replyto = data.Email;
+      var btn = form.querySelector('button[type="submit"], input[type="submit"]');
+      if (btn) btn.disabled = true;
       note(form, 'Sending…', true);
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) { if (!r.ok) throw 0; form.reset(); note(form, 'Thanks! We got your request and will call you shortly.', true); })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (String(j.success) !== 'true') throw 0;
+          form.reset();
+          note(form, 'Thanks! We got your request and will call you shortly.', true);
+        })
+        .finally(function () { if (btn) btn.disabled = false; })
         .catch(function () { note(form, 'Sorry, that did not send. Please call or text us at ' + PHONE + '.', false); });
       return;
     }
