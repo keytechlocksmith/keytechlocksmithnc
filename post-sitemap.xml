@@ -2,7 +2,14 @@
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
 		<loc>https://keytechlocksmithnc.com/blog/</loc>
-		<lastmod>2026-12-12T21:21:15+00:00</lastmod>
+		<lastmod>2026-12-12T21:46:33+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://keytechlocksmithnc.com/2026/12/rekey-vs-replace-locks/</loc>
+		<lastmod>2026-12-12T21:46:33+00:00</lastmod>
+		<image:image>
+			<image:loc>https://keytechlocksmithnc.com/wp-content/uploads/2026/08/locksmith-1.jpg</image:loc>
+		</image:image>
 	</url>
 	<url>
 		<loc>https://keytechlocksmithnc.com/2026/12/locked-out-house-charlotte-steps/</loc>
