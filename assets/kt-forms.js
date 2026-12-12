@@ -21,7 +21,7 @@
   function collect(form) {
     var data = {}, fd = new FormData(form);
     fd.forEach(function (v, k) {
-      if (/^(action|_wpnonce|form_nonce|hidden-fields|mf-)$/i.test(k) || !String(v).trim()) return;
+      if (/^(action|_wpnonce|form_nonce|hidden-fields|mf-|_honey|g-recaptcha-response)$/i.test(k) || !String(v).trim()) return;
       var label = LABELS[k] || k.replace(/^mf-/, '').replace(/[-_]/g, ' ');
       data[label] = data[label] ? data[label] + ', ' + v : String(v);
     });
@@ -42,12 +42,35 @@
     el.textContent = text;
   }
 
+  function addTraps() {
+    var forms = document.querySelectorAll('form');
+    for (var i = 0; i < forms.length; i++) {
+      var f = forms[i];
+      if (!isSiteForm(f) || f.querySelector('input[name="_honey"]')) continue;
+      var t = document.createElement('input');
+      t.type = 'text'; t.name = '_honey'; t.tabIndex = -1; t.autocomplete = 'off';
+      t.setAttribute('aria-hidden', 'true');
+      t.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0;';
+      f.appendChild(t);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTraps); else addTraps();
+  setTimeout(addTraps, 2500); // forms rendered late by scripts
+
   window.addEventListener('submit', function (e) {
     var form = e.target;
     if (!isSiteForm(form)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     if (!form.checkValidity()) { form.reportValidity(); return; }
+    // spam trap: bots fill every field, people never see this one
+    var trap = form.querySelector('input[name="_honey"]');
+    if (trap && trap.value) { form.reset(); note(form, 'Thanks! We got your request and will call you shortly.', true); return; }
+    // the contact page shows a reCAPTCHA box: require it to be ticked
+    if (form.querySelector('.g-recaptcha, [class*="recaptcha"]') && window.grecaptcha && grecaptcha.getResponse && !grecaptcha.getResponse()) {
+      note(form, 'Please tick "I\'m not a robot" and send again.', false);
+      return;
+    }
     var data = collect(form);
     var body = Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\n');
 
