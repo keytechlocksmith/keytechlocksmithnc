@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /tools/
 Allow: /
 
 Sitemap: https://keytechlocksmithnc.com/sitemap_index.xml

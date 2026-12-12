@@ -1,0 +1,7 @@
+{
+  "name": "keytech-auto-blog",
+  "private": true,
+  "type": "module",
+  "scripts": { "generate": "node generate.mjs" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.20.0" }
+}

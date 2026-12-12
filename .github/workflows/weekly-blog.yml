@@ -1,0 +1,72 @@
+name: Weekly blog post
+
+on:
+  schedule:
+    # Every Tuesday at 14:00 UTC (9:00 AM Eastern in winter, 10:00 AM in summer)
+    - cron: "0 14 * * 2"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: weekly-blog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      INDEXNOW_KEY: 81fbda81b82b3b291955ee59a4b39299
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        working-directory: tools/blog
+        run: npm ci --no-audit --no-fund
+
+      - name: Write and add this week's post
+        id: gen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add the ANTHROPIC_API_KEY secret in Settings > Secrets and variables > Actions"; exit 1
+          fi
+          node tools/blog/generate.mjs
+
+      - name: Commit and push
+        env:
+          TITLE: ${{ steps.gen.outputs.title }}
+        run: |
+          git config user.name "KeyTech Locksmith"
+          git config user.email "noreply@keytechlocksmithnc.com"
+          git add -A
+          git commit -m "New blog post: $TITLE"
+          git push
+
+      - name: Rebuild GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild from the push"
+
+      - name: Tell Bing and other IndexNow search engines
+        run: |
+          sleep 90
+          curl -s -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"keytechlocksmithnc.com\",\"key\":\"$INDEXNOW_KEY\",\"keyLocation\":\"https://keytechlocksmithnc.com/$INDEXNOW_KEY.txt\",\"urlList\":[\"${{ steps.gen.outputs.url }}\",\"https://keytechlocksmithnc.com/blog/\",\"https://keytechlocksmithnc.com/post-sitemap.xml\"]}" || true
+
+      - name: Summary
+        env:
+          TITLE: ${{ steps.gen.outputs.title }}
+          URL: ${{ steps.gen.outputs.url }}
+        run: |
+          echo "### Published: $TITLE" >> "$GITHUB_STEP_SUMMARY"
+          echo "$URL" >> "$GITHUB_STEP_SUMMARY"
