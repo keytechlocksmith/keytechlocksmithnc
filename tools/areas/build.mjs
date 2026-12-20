@@ -254,7 +254,7 @@ function headBlock(c, url) {
   crumbs.push({ name: c.h1, url });
   const graph = [
     {
-      "@type": ["Locksmith", "Organization"], "@id": `${SITE}/#person`, name: BRAND, url: `${SITE}/`, telephone: "+1-415-827-2539",
+      "@type": ["Locksmith", "Organization"], "@id": `${SITE}/#person`, name: BRAND, url: `${SITE}/`, telephone: "+1-704-316-9080",
       address: { "@type": "PostalAddress", streetAddress: "4416 Providence Rd", addressLocality: "Charlotte", addressRegion: "NC", postalCode: "28226", addressCountry: "US" },
     },
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: BRAND, publisher: { "@id": `${SITE}/#person` }, inLanguage: "en-US" },

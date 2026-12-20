@@ -13,8 +13,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
 const SITE = "https://keytechlocksmithnc.com";
 const BRAND = "Key Tech Locksmith";
-const PHONE = "(415) 827-2539";
-const TEL = "tel:4158272539";
+const PHONE = "(704) 316-9080";
+const TEL = "tel:7043169080";
 const UP = `${SITE}/wp-content/uploads/`;
 const TEMPLATE_POST = "2024/01/locksmith-help-you-emergency/index.html";
 const MODEL = "claude-opus-5-5";
@@ -284,7 +284,7 @@ function renderPost(post, d, img, related) {
   const graph = [
     {
       "@type": ["Locksmith", "Organization"], "@id": `${SITE}/#person`, name: BRAND, url: `${SITE}/`,
-      telephone: "+1-415-827-2539", email: "Charlottekeytechlocksmith@gmail.com",
+      telephone: "+1-704-316-9080", email: "Charlottekeytechlocksmith@gmail.com",
       logo: { "@type": "ImageObject", url: `${UP}2023/12/logo-no-background.png` },
       address: { "@type": "PostalAddress", streetAddress: "4416 Providence Rd", addressLocality: "Charlotte", addressRegion: "NC", postalCode: "28226", addressCountry: "US" },
     },
